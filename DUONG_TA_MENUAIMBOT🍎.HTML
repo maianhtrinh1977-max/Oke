@@ -1,0 +1,654 @@
+ <!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+DUONG TA CHÙM MENU FF MẤY THẰNG TẠO CODE LỎ CHAT GPT QUỲ XUỐNG 🍎
+DUONG TA CHÙM MENU FF MẤY THẰNG TẠO CODE LỎ CHAT GPT QUỲ XUỐNG 🍎
+DUONG TA CHÙM MENU FF MẤY THẰNG TẠO CODE LỎ CHAT GPT QUỲ XUỐNG 🍎 <title>Scriptable Menu - Mockup</title>
+<style>
+  :root{
+    --bg:#0f1116;
+    --panel:#14161b;
+    --accent:#28f0ff;
+    --glow1:#28f0ff;
+    --glow2:#8b5cff;
+    --text:#cfe7ff;
+    --muted:#9aa6b2;
+    --check-bg:#071019;
+  }
+  *{box-sizing:border-box;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif}
+  body{
+    margin:0;
+    min-height:100vh;
+    background:
+      radial-gradient(800px 400px at 10% 10%, rgba(40,240,255,0.03), transparent 5%),
+      radial-gradient(700px 300px at 90% 90%, rgba(139,92,255,0.02), transparent 5%),
+      linear-gradient(180deg,#071018 0%, #0b0f15 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--text);
+    padding:24px;
+    overflow-x:hidden;
+  }
+
+  /* ---------- BACKGROUND FLOATING ELEMENTS ---------- */
+  /* container for decorative background items */
+  .bg-elements{
+    position:fixed;
+    inset:0;
+    pointer-events:none; /* don't block clicks */
+    z-index:0;
+    overflow:visible;
+  }
+
+  /* Large moving, blinking red '7' */
+  .floating-seven{
+    position:absolute;
+    left:8%;
+    top:6%;
+    font-weight:900;
+    font-family:Inter, "Segoe UI", Arial, sans-serif;
+    font-size:220px; /* adjust size */
+    color:#ff2b2b;
+    transform-origin:center;
+    text-shadow:
+      0 0 8px rgba(255,75,75,0.9),
+      0 0 28px rgba(255,60,60,0.55),
+      0 0 60px rgba(255,40,40,0.18);
+    filter:drop-shadow(0 0 20px rgba(255,40,40,0.25));
+    opacity:0.95;
+    will-change:transform, opacity;
+    animation:seven-float 8s linear infinite alternate,
+               seven-flash 0.45s steps(2, end) infinite;
+    mix-blend-mode:screen;
+  }
+
+  /* Apple (big) flying across screen */
+  .flying-apple{
+    position:absolute;
+    left:-25%;
+    top:40%;
+    font-size:220px; /* apple visual size */
+    transform-origin:center;
+    will-change:transform, left, top;
+    animation:apple-fly 10s linear infinite;
+    filter:drop-shadow(0 20px 50px rgba(0,0,0,0.6));
+    opacity:0.98;
+    text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  }
+
+  /* smaller trailing apple for depth */
+  .flying-apple.small{
+    font-size:140px;
+    top:60%;
+    left:110%;
+    animation-duration:12s;
+    animation-delay:1.2s;
+    opacity:0.9;
+    transform:scale(.9);
+  }
+
+  /* keyframes */
+  @keyframes seven-flash{
+    0%{opacity:1}
+    30%{opacity:0.08}
+    60%{opacity:1}
+    100%{opacity:0.12}
+  }
+  @keyframes seven-float{
+    0%{transform:translateY(0) rotate(-6deg) scale(1)}
+    25%{transform:translateY(-18px) rotate(-2deg) scale(1.02)}
+    50%{transform:translateY(6px) rotate(4deg) scale(0.98)}
+    75%{transform:translateY(-10px) rotate(-3deg) scale(1.01)}
+    100%{transform:translateY(0) rotate(2deg) scale(1)}
+  }
+
+  /* apple flies across with slight bobbing + rotate */
+  @keyframes apple-fly{
+    0%{
+      left:-30%;
+      transform:translateY(0) rotate(-10deg) scale(1);
+      opacity:0;
+    }
+    8%{opacity:1}
+    25%{
+      left:20%;
+      top:35%;
+      transform:translateY(-18px) rotate(0deg) scale(1.05);
+    }
+    50%{
+      left:60%;
+      top:28%;
+      transform:translateY(6px) rotate(12deg) scale(0.95);
+    }
+    75%{
+      left:110%;
+      top:40%;
+      transform:translateY(-12px) rotate(6deg) scale(1.02);
+    }
+    100%{
+      left:140%;
+      transform:translateY(0) rotate(18deg) scale(0.9);
+      opacity:0;
+    }
+  }
+
+  /* Respect prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce){
+    .floating-seven, .flying-apple{ animation:none; opacity:0.9 }
+  }
+
+  /* ---------- ORIGINAL STYLES (slightly adjusted z-index) ---------- */
+  /* MAIN PANEL WITH MULTI-COLOR ANIMATED GLOW */
+  .menu-wrap{
+    width:920px;
+    max-width:95vw;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:10px;
+    padding:1px;
+    position:relative;
+    box-shadow:0 8px 40px rgba(2,8,15,0.7);
+    --g: 3px;
+    z-index:2; /* make sure menu sits above background decor */
+  }
+
+  /* animated rainbow border (outside) */
+  .menu-wrap::before{
+    content:'';
+    position:absolute;
+    inset:-4px;
+    border-radius:12px;
+    padding:4px;
+    background: conic-gradient(
+      from 0deg,
+      #ff3b3b,
+      #ff8a3b,
+      #ffd23b,
+      #7bff3b,
+      #3bffde,
+      #3b7bff,
+      #b63bff,
+      #ff3b3b
+    );
+    -webkit-mask: linear-gradient(#fff,#fff);
+    mask-composite: exclude;
+    filter:blur(6px) saturate(120%);
+    opacity:0.95;
+    z-index:1;
+    animation:spin 6s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .menu{
+    position:relative;
+    z-index:3;
+    border-radius:9px;
+    overflow:hidden;
+    display:flex;
+    gap:18px;
+    padding:18px;
+    background:linear-gradient(180deg, rgba(5,9,14,0.9), rgba(10,14,18,0.85));
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  /* LEFT: controls */
+  .left{
+    width:62%;
+    min-width:420px;
+  }
+  /* header tabs */
+  .tabs{
+    display:flex;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .tab{
+    padding:8px 14px;
+    background:transparent;
+    border-radius:6px;
+    color:var(--muted);
+    cursor:pointer;
+    user-select:none;
+    border:1px solid transparent;
+  }
+  .tab.active{
+    color:var(--text);
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.02));
+    box-shadow:inset 0 -2px 0 rgba(255,255,255,0.02);
+    border:1px solid rgba(40,240,255,0.12);
+  }
+
+  /* Grid of controls */
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+  }
+
+  .control{
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));
+    border-radius:8px;
+    padding:12px;
+    border:1px solid rgba(255,255,255,0.02);
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+
+  /* checkbox style */
+  .chk{
+    width:38px;height:32px;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:6px;
+    background:var(--check-bg);
+    border:2px solid rgba(40,240,255,0.06);
+    cursor:pointer;
+    position:relative;
+    transition:all .18s ease;
+  }
+  .chk.checked{
+    background:linear-gradient(180deg, rgba(40,240,255,0.12), rgba(139,92,255,0.06));
+    box-shadow:0 0 12px rgba(40,240,255,0.18), 0 0 30px rgba(139,92,255,0.06);
+    border-color:rgba(255,255,255,0.06);
+  }
+  .chk svg{width:18px;height:18px;opacity:0.02;transition:opacity .12s}
+  .chk.checked svg{opacity:1; filter: drop-shadow(0 0 6px rgba(40,240,255,0.8));}
+
+  .ctrl-label{
+    display:flex;flex-direction:column;
+    gap:4px;
+  }
+  .ctrl-label .title{font-weight:700; font-size:13px}
+  .ctrl-label .sub{font-size:12px;color:var(--muted)}
+
+  /* checkbox groups (with little square tick boxes) */
+  .box-options{
+    display:flex;flex-direction:column;gap:8px;padding-left:4px;
+  }
+  .box-row{display:flex;align-items:center;gap:10px}
+
+  /* select style */
+  .select{
+    background:rgba(255,255,255,0.02);
+    border-radius:6px;padding:8px 10px;border:1px solid rgba(255,255,255,0.02);
+    color:var(--text);
+    min-width:140px;
+  }
+
+  /* RIGHT: preview & stats */
+  .right{
+    width:38%;
+    min-width:220px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .avatar{
+    background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.05));
+    border-radius:8px;
+    padding:12px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+    justify-content:space-between;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .avatar .art{
+    width:64px;height:64px;border-radius:8px;
+    background:linear-gradient(135deg,#0b1b2b,#102233);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:20px;color:rgba(255,255,255,0.6);
+    box-shadow:inset 0 -4px 20px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .avatar .meta{flex:1;padding-left:6px}
+  .avatar .meta .name{font-weight:700}
+  .avatar .meta .link{font-size:12px;color:var(--muted)}
+
+  /* health/count checkboxes */
+  .stats{
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .stat-row{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)}
+  .stat-title{font-weight:700}
+
+  /* sliders */
+  .slider{
+    width:100%;
+    display:flex;flex-direction:column;gap:6px;
+  }
+  input[type="range"]{
+    -webkit-appearance:none;height:10px;border-radius:8px;background:linear-gradient(90deg,var(--accent),#8b5cff);
+    outline:none;
+  }
+  input[type="range"]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:white;border:3px solid var(--accent);box-shadow:0 4px 12px rgba(0,0,0,0.5);
+  }
+
+  /* toggle */
+  .toggle{
+    width:56px;height:30px;border-radius:20px;padding:4px;background:rgba(255,255,255,0.02);
+    display:flex;align-items:center;cursor:pointer;border:1px solid rgba(255,255,255,0.02);
+  }
+  .toggle .knob{
+    width:22px;height:22px;border-radius:50%;background:#091018;transform:translateX(0);transition:transform .16s, background .16s;
+    box-shadow:0 4px 10px rgba(0,0,0,0.6), inset 0 -2px 6px rgba(255,255,255,0.02);
+  }
+  .toggle.on{background:linear-gradient(90deg,var(--accent), #8b5cff);}
+  .toggle.on .knob{transform:translateX(26px);background:white;}
+
+  /* footer small text */
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+
+  /* small responsive */
+  @media (max-width:880px){
+    .menu{flex-direction:column}
+    .left{width:100%}
+    .right{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND DECOR -->
+<div class="bg-elements" aria-hidden="true">
+  <!-- big glowing 7 -->
+  <div class="floating-seven" role="img" aria-label="Số  phát sáng">7</div>
+
+  <!-- big flying apple using emoji (you can replace with an <img> or SVG if you prefer) -->
+  <div class="flying-apple" aria-hidden="true">🍎</div>
+  <!-- smaller trailing apple for depth -->
+  <div class="flying-apple small" aria-hidden="true">🍎</div>
+</div>
+
+<div class="menu-wrap" role="application" aria-label="Menu gi lp">
+  <div class="menu">
+    <div class="left">
+      <div class="tabs" role="tablist" aria-label="Tabs">
+        <div class="tab active" data-tab="esp">ESP</div>
+        <div class="tab" data-tab="aim">AIMBOT</div>
+        <div class="tab" data-tab="fn">FUNCTION</div>
+        <div class="tab" data-tab="info">INFO</div>
+      </div>
+
+      <div class="content" id="content-esp">
+        <div class="grid">
+          <!-- BIG CHECK + label -->
+          <div class="control">
+            <div class="chk checked" data-prop="drawEsp" tabindex="0" role="checkbox" aria-checked="true">
+              <!-- check icon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </div>
+            <div class="ctrl-label">
+              <div class="title">Draw ESP</div>
+              <div class="sub">Hin th hp, xng, tn</div>
+            </div>
+            <div style="margin-left:auto;display:flex;gap:8px;align-items:center">
+              <select class="select" aria-label="Style">
+                <option>Full Box</option>
+                <option>Outline</option>
+                <option>Corner</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Right side control -->
+          <div class="control">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:8px;align-items:center">
+                <div class="chk" data-prop="lineEsp" role="checkbox" aria-checked="false" tabindex="0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg>
+                </div>
+                <div class="ctrl-label"><div class="title">Line</div><div class="sub">V ng ti mc tiu</div></div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:center">
+                <div class="chk checked" data-prop="boxEsp" role="checkbox" aria-checked="true" tabindex="0">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg>
+                </div>
+                <div class="ctrl-label"><div class="title">ESP Box</div><div class="sub">Hp xung quanh</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- next row: multiple small options like image -->
+          <div class="control" style="align-items:flex-start;min-height:92px">
+            <div style="width:46%;display:flex;flex-direction:column;gap:8px">
+              <div class="box-options">
+                <div class="box-row">
+                  <div class="chk checked" data-prop="name"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg></div>
+                  <div class="ctrl-label"><div class="title">Name</div><div class="sub">Hin th tn</div></div>
+                </div>
+
+                <div class="box-row">
+                  <div class="chk" data-prop="bone"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg></div>
+                  <div class="ctrl-label"><div class="title">ESP Bone</div><div class="sub">Xng mc tiu</div></div>
+                </div>
+
+                <div class="box-row">
+                  <div class="chk checked" data-prop="health"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg></div>
+                  <div class="ctrl-label"><div class="title">Health</div><div class="sub">Thanh mu</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div style="width:54%;display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-weight:700">Health Bar Style</div>
+                <select class="select">
+                  <option>Left (Vertical)</option>
+                  <option>Right (Vertical)</option>
+                  <option>Top (Horizontal)</option>
+                </select>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-weight:700">ESP Count</div>
+                <div class="select" style="min-width:80px">Normal</div>
+              </div>
+
+              <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+                <div class="ctrl-label"><div class="title">Box Style</div><div class="sub">Kiu hp</div></div>
+                <div style="margin-left:auto">
+                  <select class="select"><option>Full Box</option><option>Corner</option></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sliders row -->
+          <div class="control" style="grid-column:1 / span 2;">
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div style="font-weight:700">Aimbot Smoothness</div>
+                <div class="hint" id="val-smooth">50%</div>
+              </div>
+              <div class="slider"><input type="range" min="0" max="100" value="50" id="smooth"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- other tabs content placeholders -->
+      <div class="content" id="content-aim" style="display:none">
+        <div class="grid">
+          <div class="control">
+            <div class="chk" data-prop="aimEnable"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M20 6L9 17l-5-5"></path></svg></div>
+            <div class="ctrl-label"><div class="title">Enable Aimbot</div><div class="sub">Bt/tt</div></div>
+            <div style="margin-left:auto"><div class="toggle" data-prop="aimToggle"><div class="knob"></div></div></div>
+          </div>
+
+          <div class="control">
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between"><div class="title">Aim FOV</div><div class="hint" id="val-fov">120</div></div>
+              <input type="range" min="10" max="360" value="120" id="fov">
+            </div>
+          </div>
+
+          <div class="control">
+            <div style="flex:1">
+              <div style="display:flex;justify-content:space-between"><div class="title">Headshot Chance</div><div class="hint" id="val-head">80%</div></div>
+              <input type="range" min="0" max="100" value="80" id="headChance">
+            </div>
+          </div>
+
+          <div class="control">
+            <div style="flex:1">
+              <div style="font-weight:700">Aim Priority</div>
+              <select class="select"><option>Head</option><option>Chest</option><option>Distance</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content" id="content-fn" style="display:none">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="control"><div class="ctrl-label"><div class="title">Auto Heal</div><div class="sub">M phng nt chc nng</div></div><div style="margin-left:auto;"><button class="btn" id="fake-btn">Kch Hot</button></div></div>
+          <div class="control"><div class="ctrl-label"><div class="title">Fix Recoil</div><div class="sub">Ty chn gi lp</div></div><div style="margin-left:auto;"><div class="toggle" data-prop="recoil"><div class="knob"></div></div></div></div>
+        </div>
+      </div>
+
+      <div class="content" id="content-info" style="display:none">
+        <div style="padding:10px;color:var(--muted)">
+          <strong>Thng tin:</strong><br>
+          y l giao din mockup scriptable menu, CÀI QUA AP.  logic can thip game 100%.
+          <div class="hint">MENU KICK HOAT AP 🍎.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="right">
+      <div class="avatar">
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="art">DU</div>
+          <div class="meta"><div class="name">DUONG TA</div><div class="link">TIKTOK: @duongtauytinso1tg</div></div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700">TĂNG TỈ LỆ HETSHOT 100%</div>
+          <div class="hint">Status: Active</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-row"><div class="stat-title">Health</div><div>100%</div></div>
+        <div class="stat-row"><div class="stat-title">Armor</div><div>85%</div></div>
+        <div class="stat-row" style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between"><div class="title">Glow Intensity</div><div id="val-glow">60</div></div>
+            <input type="range" min="0" max="100" value="60" id="glowIntensity">
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:10px;border-radius:8px;background:rgba(255,255,255,0.01);border:1px solid rgba(255,255,255,0.02)">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">Menu Power</div>
+          <div class="toggle on" id="masterToggle"><div class="knob"></div></div>
+        </div>
+        <div class="hint">Ko thanh  iu chnh, nhn checkbox  bt/tt</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      const key = t.dataset.tab;
+      document.querySelectorAll('.content').forEach(c=>c.style.display='none');
+      document.getElementById('content-'+key).style.display='block';
+    });
+  });
+
+  // Checkbox toggle logic
+  document.querySelectorAll('.chk').forEach(chk=>{
+    chk.addEventListener('click', ()=>{
+      chk.classList.toggle('checked');
+      const state = chk.classList.contains('checked');
+      chk.setAttribute('aria-checked', state);
+      // small pulse when toggled
+      chk.animate([{transform:'scale(0.98)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:220});
+    });
+    // keyboard accessible
+    chk.addEventListener('keydown', e=>{
+      if(e.key===' '||e.key==='Enter'){ e.preventDefault(); chk.click(); }
+    });
+  });
+
+  // Toggle switches
+  document.querySelectorAll('.toggle').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      t.classList.toggle('on');
+      const on = t.classList.contains('on');
+      // optional visual feedback
+      t.animate([{transform:'translateY(0)'},{transform:'translateY(-2px)'},{transform:'translateY(0)'}],{duration:160});
+    });
+  });
+
+  // Sliders with value displays
+  const smooth = document.getElementById('smooth');
+  const valSmooth = document.getElementById('val-smooth');
+  smooth.addEventListener('input', ()=> valSmooth.textContent = smooth.value + '%');
+
+  const fov = document.getElementById('fov'), valF = document.getElementById('val-fov');
+  if(fov){ fov.addEventListener('input', ()=> valF.textContent = fov.value); }
+
+  const head = document.getElementById('headChance'), valHead = document.getElementById('val-head');
+  if(head){ head.addEventListener('input', ()=> valHead.textContent = head.value + '%'); }
+
+  const glow = document.getElementById('glowIntensity'), valGlow = document.getElementById('val-glow');
+  if(glow){ glow.addEventListener('input', ()=> {
+    valGlow.textContent = glow.value;
+    // update checked box glow based on intensity:
+    document.querySelectorAll('.chk.checked').forEach(c=>{
+      c.style.boxShadow = `0 0 ${6 + glow.value/12}px rgba(40,240,255,0.14)`;
+    });
+  }); }
+
+  // fake button behavior
+  const fakeBtn = document.getElementById('fake-btn');
+  if(fakeBtn){
+    fakeBtn.style.padding = '8px 12px';
+    fakeBtn.style.borderRadius = '6px';
+    fakeBtn.style.border = '1px solid rgba(255,255,255,0.03)';
+    fakeBtn.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.02), transparent)';
+    fakeBtn.style.color = 'var(--text)';
+    fakeBtn.addEventListener('click', ()=>{
+      fakeBtn.textContent = 'ang x l...';
+      fakeBtn.disabled = true;
+      setTimeout(()=>{ fakeBtn.textContent = 'Kch Hot'; fakeBtn.disabled = false; }, 900);
+    });
+  }
+
+  // Accessibility: focus outlines
+  document.addEventListener('keyup', e=>{
+    if(e.key === 'Tab') document.body.classList.add('show-focus');
+  });
+
+  // allow clicking anywhere on control label to toggle associated chk if exists
+  document.querySelectorAll('.ctrl-label').forEach(lbl=>{
+    lbl.addEventListener('click', ()=>{
+      const parent = lbl.parentElement;
+      const chk = parent.querySelector('.chk');
+      if(chk) chk.click();
+    });
+  });
+
+  // Small helper: clicking .chk updates glow of checked boxes (initial)
+  document.querySelectorAll('.chk').forEach(c=>{ if(c.classList.contains('checked')) c.style.boxShadow='0 0 12px rgba(40,240,255,0.18)'; });
+
+</script>
+
+</body>
+</html>
